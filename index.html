@@ -136,6 +136,62 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .tog::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:left .15s}
 .tog.on{background:var(--ok)}
 .tog.on::after{left:28px;background:#fff}
+
+/* --- нові розділи --- */
+.xbody{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
+.xtabs{display:flex;gap:6px;margin-bottom:10px}
+.xtab{flex:1;border:2px solid var(--line);background:var(--paper2);border-radius:8px;padding:7px 2px;font-weight:700;font-size:14px;line-height:1.15}
+.xtab small{display:block;font-weight:400;font-size:12px;color:#6b5f48}
+.xtab.on{background:var(--sel);box-shadow:2px 2px 0 var(--line)}
+/* філворди */
+.fwcur{min-height:34px;font-size:22px;font-weight:900;letter-spacing:3px;text-align:center;font-family:Arial,Helvetica,sans-serif}
+.fwgrid{display:grid;gap:2px;background:var(--line);border:2px solid var(--line);touch-action:none}
+.fwc{background:var(--cellbg);display:flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:calc(var(--fwc)*.52);line-height:1;touch-action:none}
+.fwc.sel{background:var(--sel)!important;outline:2px solid var(--accent);outline-offset:-2px}
+.fwc.hint{box-shadow:inset 0 0 0 3px var(--hint);color:var(--hint)}
+.fwwords{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%;margin-top:4px}
+.fwchip{border:2px solid var(--line);background:var(--cellbg);border-radius:8px;padding:3px 8px;font-size:15px;font-weight:700;font-family:Arial,Helvetica,sans-serif}
+.fwchip.ok{text-decoration:none}
+/* нонограми */
+.ngwrap{display:flex;justify-content:center}
+.nggrid{display:grid;background:var(--cellbg);border:2px solid var(--line);touch-action:none}
+.ngcorner{background:var(--paper2)}
+.ngcl{display:flex;background:var(--paper2);font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:calc(var(--nc)*.5);color:#222}
+.ngcl i{font-style:normal;line-height:1}
+.ngcl.col{flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding-bottom:2px}
+.ngcl.row{flex-direction:row;justify-content:flex-end;align-items:center;gap:4px;padding-right:4px}
+.ngcl.ok{color:#9a9482;background:#e3ddc8}
+.ngcl.r5{border-right:2px solid var(--line)}
+.ngcl.b5{border-bottom:2px solid var(--line)}
+.ngc{border:1px solid #b8ac8a;background:#fffdf5;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:calc(var(--nc)*.6);font-weight:900;color:#777}
+.ngc.r5{border-right:2px solid var(--line)}
+.ngc.b5{border-bottom:2px solid var(--line)}
+.ngc.f{background:#1d1a16}
+.ngc.x::after{content:"✕"}
+.ngc.f::after{content:""}
+/* судоку */
+.susub{font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-top:2px solid var(--line);border-bottom:1px solid var(--line);padding:3px 14px;text-align:center}
+.sugrid{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);background:#fffdf5;border:3px solid #000;box-shadow:3px 3px 0 var(--line)}
+.suc{border:1px solid #9a927c;display:flex;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--sc)*.62);line-height:1;cursor:pointer;color:#111}
+.suc.r3{border-right:3px solid #000}
+.suc.b3{border-bottom:3px solid #000}
+.suc.giv{font-weight:900;color:#000}
+.suc.usr{color:#1a3d8f;font-style:italic;font-weight:700}
+.suc.hnt{color:#2e7d32;font-weight:700}
+.suc.peer{background:#f1e8c9}
+.suc.same{background:#ffe9a0}
+.suc.cur{background:var(--sel)}
+.suc.conf{color:var(--err)!important;background:#ffd6d2}
+.suc.wrong{color:var(--err)!important;background:#ffd6d2;text-decoration:underline}
+.sunums{display:flex;gap:4px;width:100%;max-width:520px;margin-top:2px}
+.sunum{flex:1;height:54px;border:2px solid var(--line);border-bottom-width:4px;background:#fffaf0;border-radius:7px;font-family:Georgia,serif;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.sunum b{font-size:24px}
+.sunum small{font-size:11px;color:#6b5f48;margin-top:2px;font-family:Arial,sans-serif}
+.sunum:active{background:var(--sel);transform:translateY(2px);border-bottom-width:2px}
+.sunum.full{opacity:.4}
+.xact{display:flex;gap:6px;width:100%;max-width:520px;flex:0 0 40px}
+.xact button{flex:1;border:2px solid var(--line);background:var(--paper2);border-radius:8px;font-size:14px;font-weight:700;padding:0 2px}
+.xact button:active{background:var(--sel)}
 </style>
 </head>
 <body>
@@ -153,6 +209,9 @@ button{font-family:inherit;color:inherit;cursor:pointer}
       <button class="btn primary" id="b-continue">▶ Продовжити</button>
       <button class="btn sect" id="b-sw"><span class="ic">🧩</span><span class="tt">Сканворди<small id="sw-sub"></small></span></button>
       <button class="btn sect" id="b-cw"><span class="ic">📰</span><span class="tt">Кросворди<small id="cw-sub"></small></span></button>
+      <button class="btn sect" id="b-fw"><span class="ic">🔤</span><span class="tt">Філворди<small id="fw-sub"></small></span></button>
+      <button class="btn sect" id="b-ng"><span class="ic">🖼️</span><span class="tt">Нонограми<small id="ng-sub"></small></span></button>
+      <button class="btn sect" id="b-su"><span class="ic">🔢</span><span class="tt">Судоку<small id="su-sub"></small></span></button>
       <button class="btn" id="b-help">📜 Як грати</button>
       <button class="btn" id="b-fame">🏆 Зал слави</button>
       <button class="btn" id="b-settings">⚙️ Налаштування</button>
@@ -183,6 +242,43 @@ button{font-family:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <!-- СПИСОК (філворди / нонограми / судоку) -->
+  <section class="screen" id="s-xlist">
+    <div class="head"><button class="icon" data-back>←</button><h2 id="xlTitle">Обери</h2></div>
+    <div id="xlBody"></div>
+  </section>
+
+  <!-- ФІЛВОРД -->
+  <section class="screen" id="s-fw">
+    <div class="head"><button class="icon" id="fw-back">←</button><h2 id="fw-title">Філворд</h2><div class="time" id="fw-time">00:00</div></div>
+    <div class="xbody">
+      <div class="fwcur" id="fw-cur"></div>
+      <div class="gridwrap"><div class="fwgrid" id="fw-grid"></div></div>
+      <div class="fwwords" id="fw-words"></div>
+      <div class="xact"><button id="fw-hint">💡 Підказка (3)</button></div>
+    </div>
+  </section>
+
+  <!-- НОНОГРАМА -->
+  <section class="screen" id="s-ng">
+    <div class="head"><button class="icon" id="ng-back">←</button><h2 id="ng-title">Нонограма</h2><div class="time" id="ng-time">00:00</div></div>
+    <div class="xbody">
+      <div class="ngwrap"><div class="nggrid" id="ng-grid"></div></div>
+      <div class="xact"><button id="ng-tool">■ Зафарбовую</button><button id="ng-hint">💡 Підказка (3)</button><button id="ng-clear">↺ Очистити</button></div>
+    </div>
+  </section>
+
+  <!-- СУДОКУ -->
+  <section class="screen" id="s-su">
+    <div class="head"><button class="icon" id="su-back">←</button><h2 id="su-title">Судоку</h2><div class="time" id="su-time">00:00</div></div>
+    <div class="xbody">
+      <div class="susub" id="su-sub2"></div>
+      <div class="gridwrap"><div class="sugrid" id="su-grid"></div></div>
+      <div class="xact"><button id="su-erase">🧽 Ластик</button><button id="su-hint">💡 Підказка (3)</button></div>
+      <div class="sunums" id="su-nums"></div>
+    </div>
+  </section>
+
   <!-- ЯК ГРАТИ -->
   <section class="screen" id="s-help">
     <div class="head"><button class="icon" data-back>←</button><h2>📜 Як грати</h2></div>
@@ -198,7 +294,10 @@ button{font-family:inherit;color:inherit;cursor:pointer}
         <li>У відповідях немає пробілів і дефісів — усе пишеться разом.</li>
       </ul>
       <p><b>Кросворди.</b> Окремий розділ у газетному стилі: чорні клітинки порожні, білі — для літер, а номер слова стоїть у куточку першої літери. Питання зі списком «По горизонталі» та «По вертикалі» відкривається кнопкою «☰ Питання», а над клавіатурою завжди видно питання поточного слова. Підказки, очки й перевірка працюють так само, як у сканвордах.</p>
-      <p><b>Очки:</b> старт 1000. Мінус 1 за кожні 3 секунди, мінус 50 за підказку (їх 5 на кожен випуск), мінус 20 за перевірку, у якій знайшлися помилки. Мінімум — 100.</p>
+      <p><b>Філворди.</b> Сітка повністю заповнена літерами. Веди пальцем по сусідніх клітинках (можна й по діагоналі), щоб скласти слово, і відпусти. Знайдене слово забарвиться. Слова мають від 3 до 9 літер; під сіткою видно, скільки літер у кожному слові та з якої воно теми (🪶 — Гоголь). Підказка підсвічує дві перші літери випадкового слова.</p>
+      <p><b>Нонограми.</b> Числа ліворуч і зверху показують довжини груп зафарбованих клітинок у рядку чи стовпчику, між групами є хоча б одна порожня. Кнопка «■/✕» перемикає зафарбовування й позначку порожніх клітинок. Можна вести пальцем, щоб зафарбувати кілька клітинок. Коли рядок чи стовпчик складений правильно, його числа тьмяніють. Після розв'язання відкривається назва малюнка.</p>
+      <p><b>Судоку.</b> Чотири рівні: Новачок, Любитель, Майстер, Експерт. Заповни сітку так, щоб у кожному рядку, стовпчику й квадраті 3×3 були цифри від 1 до 9 без повторів. Торкнись клітинки, потім цифри внизу (під цифрою видно, скільки таких ще лишилось). «🧽 Ластик» стирає вибрану цифру, «💡 Підказка» вписує правильну (3 на судоку). Однакові цифри в одному ряду підсвічуються червоним.</p>
+      <p><b>Очки:</b> старт 1000. Мінус 1 за кожні 3 секунди, мінус 50 за підказку (їх 5 на кожен сканворд і кросворд, по 3 у філвордах, нонограмах і судоку), мінус 20 за перевірку, у якій знайшлися помилки. Мінімум — 100.</p>
       <p>Прогрес зберігається сам. Можна вийти й повернутися будь-коли.</p>
     </div>
   </section>
@@ -249,8 +348,8 @@ let timer = null;
 let stack = ["s-menu"];  // історія екранів
 
 function loadSave(){
-  try{ const o = JSON.parse(localStorage.getItem(SAVE_KEY)); if(o && typeof o==="object") return Object.assign({sound:true,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw"}, o); }catch(e){}
-  return {sound:true,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw"};
+  try{ const o = JSON.parse(localStorage.getItem(SAVE_KEY)); if(o && typeof o==="object") return Object.assign({sound:true,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},lastX:{}}, o); }catch(e){}
+  return {sound:true,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},lastX:{}};
 }
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); }catch(e){} }
 
@@ -289,6 +388,7 @@ function back(){
   show(id,false);
   if(id==="s-menu") renderMenu();
   if(id==="s-issues") renderIssues(MODE);
+  if(id==="s-xlist" && typeof renderXList==="function") renderXList(XKIND, XLEVEL);
 }
 function toast(msg){
   const t = $("#toast"); t.textContent = msg; t.classList.add("on");
@@ -331,6 +431,7 @@ async function loadData(){
     let j2 = await r2.json(); if(!Array.isArray(j2)) j2 = [j2];
     CW = j2.flat().filter(p => p && Array.isArray(p.entries));
   }catch(e){ CW = []; }
+  try{ if(typeof loadExtra==="function") await loadExtra(); }catch(e){}
 }
 // «Відбиток» сітки: якщо випуск змінився, старий прогрес до нього не підходить
 function sigOf(p, mode){
@@ -409,6 +510,12 @@ function renderMenu(){
   $("#sw-sub").textContent = DATA.length ? "Розв'язано "+sv+" із "+DATA.length : "немає даних";
   $("#cw-sub").textContent = CW.length ? "Розв'язано "+cv+" із "+CW.length : "файл crosswords.json не знайдено";
   $("#b-sw").disabled = !DATA.length; $("#b-cw").disabled = !CW.length;
+  if(typeof renderExtraMenu==="function"){
+    renderExtraMenu();
+    const xc = extraContinue();
+    if(xc){ cont.textContent = xc.text; cont.disabled = false; }
+    else if(!(DATA.length||CW.length) && (FW.length||NG.length||SU.length)){ cont.textContent = "▶ Грати"; cont.disabled = true; }
+  }
 }
 function renderIssues(mode){
   mode = mode||MODE; MODE = mode;
@@ -796,7 +903,9 @@ function totals(){
   let sw = 0, cw = 0;
   DATA.forEach(p => { const r = SAVE.issues[p.id]; if(r && (r.best>0)){ score += r.best; solved++; sw++; } });
   CW.forEach(p => { const r = SAVE.cw[p.id]; if(r && (r.best>0)){ score += r.best; solved++; cw++; } });
-  return {score, solved, sw, cw};
+  let fw = 0, ng = 0, su = 0;
+  if(typeof extraTotals==="function"){ const x = extraTotals(); score += x.score; solved += x.solved; fw = x.fw; ng = x.ng; su = x.su; }
+  return {score, solved, sw, cw, fw, ng, su};
 }
 function fbBase(){ return CFG.FIREBASE_DB_URL ? CFG.FIREBASE_DB_URL.replace(/\/+$/,"") : ""; }
 async function pushScore(){
@@ -809,7 +918,7 @@ async function pushScore(){
 async function renderFame(){
   const box = $("#fameBody"), t = totals(), u = userInfo(), base = fbBase();
   let html = '<div class="row me"><div class="pos">👤</div><div class="nm">'+(u?esc(u.name):"Мій профіль")+'</div><div class="sc">'+t.score+' очок</div></div>'
-    + '<p class="note">Розв\'язано сканвордів: <b>'+t.sw+'</b> із '+DATA.length+(CW.length ? '<br>Розв\'язано кросвордів: <b>'+t.cw+'</b> із '+CW.length : '')+'</p>';
+    + '<p class="note">Розв\'язано сканвордів: <b>'+t.sw+'</b> із '+DATA.length+(CW.length ? '<br>Розв\'язано кросвордів: <b>'+t.cw+'</b> із '+CW.length : '')+(typeof extraFameLines==="function" ? extraFameLines() : '')+'</p>';
   box.innerHTML = html;
   if(!base){
     box.insertAdjacentHTML("beforeend", '<p class="note">Загальний рейтинг гравців поки не підключено. Додай адресу Firebase у файл <b>config.js</b>, і тут з\'явиться таблиця лідерів.</p>');
@@ -853,14 +962,14 @@ if(tg && tg.onEvent) tg.onEvent("viewportChanged", layout);
 
 /* ============ Кнопки меню ============ */
 document.querySelectorAll("[data-back]").forEach(b => b.onclick = back);
-$("#b-continue").onclick = () => { const t = contTarget(); if(t.id!==undefined && t.id!==null) startGame(t.id, t.mode); };
+$("#b-continue").onclick = () => { const xc = (typeof extraContinue==="function") && extraContinue(); if(xc){ xc.fn(); return; } const t = contTarget(); if(t.id!==undefined && t.id!==null) startGame(t.id, t.mode); };
 $("#b-sw").onclick = () => { renderIssues("sw"); show("s-issues"); };
 $("#b-cw").onclick = () => { renderIssues("cw"); show("s-issues"); };
 $("#b-help").onclick = () => show("s-help");
 $("#b-fame").onclick = () => { show("s-fame"); renderFame(); };
 $("#b-settings").onclick = () => { $("#t-sound").classList.toggle("on", !!SAVE.sound); $("#ver").textContent = CFG.VERSION; show("s-settings"); };
 $("#t-sound").onclick = () => { SAVE.sound = !SAVE.sound; persist(); $("#t-sound").classList.toggle("on", !!SAVE.sound); if(SAVE.sound) sound.ok(); };
-$("#b-reset").onclick = () => confirmBox("Скинути прогрес?", "Усі результати й розгадані сканворди та кросворди на цьому пристрої буде стерто.", "Так, скинути", () => { SAVE = {sound:SAVE.sound,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw"}; persist(); toast("Прогрес скинуто"); renderMenu(); });
+$("#b-reset").onclick = () => confirmBox("Скинути прогрес?", "Усі результати й розгадані сканворди, кросворди, філворди, нонограми та судоку на цьому пристрої буде стерто.", "Так, скинути", () => { SAVE = {sound:SAVE.sound,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},lastX:{}}; persist(); toast("Прогрес скинуто"); renderMenu(); });
 
 /* ============ Старт ============ */
 (async function init(){
@@ -870,5 +979,463 @@ $("#b-reset").onclick = () => confirmBox("Скинути прогрес?", "Ус
   renderMenu();
 })();
 </script>
+<script>
+"use strict";
+/* ============ Нові розділи: філворди, нонограми, судоку ============ */
+const XFILES = {fw:"fillwords.json", ng:"nonograms.json", su:"sudoku.json"};
+const XNAME = {fw:"філворд", ng:"нонограма", su:"судоку"};
+const XTITLE = {fw:"🔤 Філворди", ng:"🖼️ Нонограми", su:"🔢 Судоку"};
+const XEMO = Object.assign({"Гоголь":"🪶"}, EMO);
+const XHINTS = 3;
+const FWPAL = ["#ffd9a8","#cfe8ff","#d9f2c4","#f3cfe8","#fff0a8","#d6d0f5","#c8f0ea","#ffcfc4","#e6e0b8","#cbd8f7","#e9d3bf","#d0ecd0"];
+let FW = [], NG = [], SU = [], SULV = [];
+let XS = null, XKIND = null, XLEVEL = "novice", xtimer = null;
+
+const XL = k => k==="fw" ? FW : (k==="ng" ? NG : SU);
+function xhash(str){ let h = 5381; for(let i=0;i<str.length;i++) h = ((h*33) ^ str.charCodeAt(i)) >>> 0; return String(h); }
+const xsigOf = (k,p) => xhash(k==="fw" ? p.grid.join("|") : (k==="ng" ? p.solution.join("|") : p.puzzle));
+const xnum = p => p.n || p.id;
+
+async function loadExtra(){
+  const get = async f => { try{ const r = await fetch(f+"?v="+encodeURIComponent(CFG.VERSION), {cache:"no-cache"}); if(!r.ok) throw new Error("x"); return await r.json(); }catch(e){ return null; } };
+  const a = await get(XFILES.fw); FW = Array.isArray(a) ? a : [];
+  const b = await get(XFILES.ng); NG = Array.isArray(b) ? b : [];
+  const c = await get(XFILES.su); SULV = Array.isArray(c) ? c : [];
+  SU = SULV.flatMap(L => (L.puzzles||[]).map(p => Object.assign({}, p, {level:L.key, levelName:L.name})));
+  ["fw","ng","su"].forEach(k => { if(!SAVE[k]) SAVE[k] = {}; });
+  if(!SAVE.lastX) SAVE.lastX = {};
+  let ch = false;
+  ["fw","ng","su"].forEach(k => XL(k).forEach(p => {
+    p._sig = xsigOf(k,p);
+    const r = SAVE[k][p.id];
+    if(r && r.sig !== p._sig){ SAVE[k][p.id] = {state:null,time:0,hints:0,done:false,best:r.best||0,bestTime:r.bestTime||0,sig:p._sig}; ch = true; }
+  }));
+  if(ch) persist();
+}
+function xrec(k,id){
+  const R = SAVE[k];
+  if(!R[id]){ const p = XL(k).find(x => x.id===id); R[id] = {state:null,time:0,hints:0,done:false,best:0,bestTime:0,sig:p?p._sig:undefined}; }
+  return R[id];
+}
+function xreset(k,id){
+  const R = SAVE[k], r = R[id] || {}, p = XL(k).find(x => x.id===id);
+  R[id] = {state:null,time:0,hints:0,done:false,best:r.best||0,bestTime:r.bestTime||0,wasDone:!!(r.done||r.wasDone),sig:p?p._sig:undefined};
+  persist();
+}
+// скільки зроблено / скільки всього (для смужки прогресу)
+function xprog(k,p,r){
+  if(!r || !r.state) return [0,1];
+  if(k==="fw") return [(r.state.found||[]).length, p.words.length];
+  if(k==="ng"){ let t = 0, d = 0; p.solution.forEach((row,y) => [...row].forEach((c,x) => { if(c==="#"){ t++; if((r.state.cells||[])[y*p.cols+x]===1) d++; } })); return [d,t]; }
+  let t = 0, d = 0; for(let i=0;i<81;i++){ if(p.puzzle[i]==="0"){ t++; if((r.state.board||[])[i]) d++; } } return [d,t];
+}
+
+/* ---------- меню та списки ---------- */
+function renderExtraMenu(){
+  [["fw","#fw-sub","#b-fw"],["ng","#ng-sub","#b-ng"],["su","#su-sub","#b-su"]].forEach(([k,sub,btn]) => {
+    const L = XL(k), n = L.filter(p => SAVE[k] && SAVE[k][p.id] && SAVE[k][p.id].done).length;
+    $(sub).textContent = L.length ? "Розв'язано "+n+" із "+L.length : "немає даних";
+    $(btn).disabled = !L.length;
+  });
+}
+function extraContinue(){
+  const k = SAVE.lastMode; if(!["fw","ng","su"].includes(k)) return null;
+  const id = SAVE.lastX && SAVE.lastX[k], p = XL(k).find(x => x.id===id); if(!p) return null;
+  const r = SAVE[k][id]; if(!r || r.done || !r.state) return null;
+  return {text:"▶ Продовжити ("+XNAME[k]+" №"+xnum(p)+")", fn:() => xstart(k,id)};
+}
+function renderXList(k, lv){
+  XKIND = k; if(k==="su") XLEVEL = lv || XLEVEL || "novice";
+  $("#xlTitle").textContent = XTITLE[k];
+  const body = $("#xlBody"); body.innerHTML = "";
+  if(k==="su"){
+    const tabs = document.createElement("div"); tabs.className = "xtabs";
+    SULV.forEach(L => {
+      const dn = L.puzzles.filter(p => SAVE.su[p.id] && SAVE.su[p.id].done).length;
+      const b = document.createElement("button"); b.className = "xtab"+(L.key===XLEVEL?" on":"");
+      b.innerHTML = esc(L.name)+"<small>"+dn+"/"+L.puzzles.length+"</small>";
+      b.onclick = () => renderXList("su", L.key);
+      tabs.appendChild(b);
+    });
+    body.appendChild(tabs);
+  }
+  const list = k==="su" ? SU.filter(p => p.level===XLEVEL) : XL(k);
+  let firstOpen = null;
+  list.forEach(p => {
+    const rec = SAVE[k][p.id] || {}, [d,t] = xprog(k,p,rec);
+    let title, status, pct;
+    if(k==="fw") title = p.title+" · "+p.rows+"×"+p.cols;
+    else if(k==="ng") title = p.title+" · "+p.rows+"×"+p.cols+(rec.done ? " · "+p.name+" "+p.emoji : " · ???");
+    else title = "Судоку · "+p.levelName;
+    if(rec.done){ status = "✓ Розв'язано · "+rec.best+" очок · "+fmt(rec.bestTime||0); pct = 100; }
+    else if(rec.state && d>0){ status = "У процесі · "+d+" із "+t; pct = Math.round(d/t*100); }
+    else { status = k==="fw" ? p.words.length+" слів · нова" : (k==="ng" ? p.theme+" · нова" : (81-(p.puzzle.match(/0/g)||[]).length)+" цифр на старті · нова"); pct = 0; }
+    const el = document.createElement("div"); el.className = "issue";
+    if(!firstOpen && !rec.done) firstOpen = el;
+    el.innerHTML = '<div class="no">'+xnum(p)+'</div><div class="mid"><div class="t">'+esc(title)+'</div><div class="s">'+esc(status)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+    if(rec.done || (rec.state && d>0)){
+      const rs = document.createElement("button"); rs.className = "rs"; rs.textContent = "↺";
+      rs.onclick = ev => { ev.stopPropagation(); confirmBox("Почати заново?", "Поточний прогрес буде стерто"+(rec.done?" (найкращий результат збережеться).":"."), "Так, заново", () => { xreset(k,p.id); renderXList(k,XLEVEL); }); };
+      el.appendChild(rs);
+    }
+    const go = document.createElement("button"); go.className = "go"; go.textContent = rec.done ? "Ще раз" : ((rec.state && d>0) ? "Далі" : "Грати");
+    go.onclick = () => { if(rec.done) xreset(k,p.id); xstart(k,p.id); };
+    el.appendChild(go);
+    body.appendChild(el);
+  });
+  if(firstOpen) setTimeout(() => { try{ firstOpen.scrollIntoView({block:"center"}); }catch(e){} }, 30);
+}
+function xopenList(k){ renderXList(k, XLEVEL); show("s-xlist"); }
+
+/* ---------- запуск гри ---------- */
+function xshow(id){ show(id); requestAnimationFrame(xlayout); setTimeout(xlayout, 60); }
+function xstart(k,id){
+  const p = XL(k).find(x => x.id===id); if(!p) return;
+  const rec = xrec(k,id);
+  XS = {k, id, p, time:rec.time||0, hints:rec.hints||0, done:false};
+  SAVE.lastMode = k; SAVE.lastX = SAVE.lastX || {}; SAVE.lastX[k] = id; persist();
+  if(k==="fw") fwInit(rec); else if(k==="ng") ngInit(rec); else suInit(rec);
+  $("#"+k+"-time").textContent = fmt(XS.time);
+  xshow("s-"+k); xStartTimer();
+}
+function xsave(){
+  if(!XS) return;
+  const rec = xrec(XS.k, XS.id);
+  rec.state = XS.state; rec.time = XS.time; rec.hints = XS.hints;
+  persist();
+}
+function xStartTimer(){
+  xStopTimer();
+  xtimer = setInterval(() => {
+    if(document.hidden || !XS || XS.done || !$("#s-"+XS.k).classList.contains("on")) return;
+    XS.time++; $("#"+XS.k+"-time").textContent = fmt(XS.time);
+    if(XS.time%5===0) xsave();
+  }, 1000);
+}
+function xStopTimer(){ if(xtimer){ clearInterval(xtimer); xtimer = null; } }
+document.addEventListener("visibilitychange", () => { if(document.hidden) xsave(); });
+["fw","ng","su"].forEach(k => { $("#"+k+"-back").onclick = () => { xsave(); xStopTimer(); back(); }; });
+function xHintLabel(){ const left = Math.max(0, XHINTS-(XS?XS.hints:0)); const b = $("#"+XS.k+"-hint"); b.textContent = "💡 Підказка ("+left+")"; b.style.opacity = left ? "1" : ".45"; }
+function xWin(extra){
+  XS.done = true; xStopTimer();
+  const k = XS.k, score = Math.max(100, 1000 - Math.floor(XS.time/3) - XS.hints*50);
+  const rec = xrec(k,XS.id), record = score > (rec.best||0);
+  rec.done = true; rec.state = XS.state; rec.time = XS.time; rec.hints = XS.hints;
+  if(record){ rec.best = score; rec.bestTime = XS.time; }
+  persist(); pushScore(); sound.win();
+  const list = k==="su" ? SU : XL(k);
+  let nxt = null;
+  if(k==="su"){ const same = SU.filter(p => p.level===XS.p.level), i = same.findIndex(p => p.id===XS.id); nxt = same[i+1] || SU[SU.findIndex(p => p.id===XS.id)+1] || null; }
+  else { const i = list.findIndex(p => p.id===XS.id); nxt = list[i+1] || null; }
+  const btns = [];
+  if(nxt) btns.push({text:"▶ Далі: "+XNAME[k]+" №"+xnum(nxt), primary:true, fn:() => { const r = SAVE[k][nxt.id]; if(r && r.done) xreset(k,nxt.id); xstart(k,nxt.id); }});
+  btns.push({text:"До списку", fn:() => { xshow("s-xlist"); stack = ["s-menu","s-xlist"]; renderXList(k,XLEVEL); }});
+  btns.push({text:"До меню", fn:() => { stack = ["s-menu"]; show("s-menu",false); renderMenu(); }});
+  const head = {fw:"Філворд розв'язано!", ng:"Нонограму розв'язано!", su:"Судоку розв'язано!"}[k];
+  setTimeout(() => openModal("<h3>🎉 "+head+"</h3>"+(extra||"")+"<p>Час: <b>"+fmt(XS.time)+"</b> · підказок: <b>"+XS.hints+"</b></p><p>Очки: <b>"+score+"</b>"+(record?" — новий рекорд! 🏅":" (рекорд: "+rec.best+")")+"</p>", btns), 450);
+}
+
+/* ============ ФІЛВОРДИ ============ */
+function fwInit(rec){
+  const p = XS.p, st = rec.state || {};
+  XS.state = {found:(st.found||[]).map(f => [f[0], f[1].slice()]), hintCells:(st.hintCells||[]).slice()};
+  XS.path = []; XS.drag = false;
+  $("#fw-title").textContent = p.title;
+  const g = $("#fw-grid"); g.innerHTML = "";
+  g.style.gridTemplateColumns = "repeat("+p.cols+",1fr)";
+  p.grid.forEach((row,r) => [...row].forEach((ch,c) => {
+    const d = document.createElement("div"); d.className = "fwc"; d.dataset.k = r*p.cols+c; d.textContent = ch; g.appendChild(d);
+  }));
+  fwPaint(); xHintLabel();
+}
+function fwLetters(path){ const p = XS.p; return path.map(k => p.grid[Math.floor(k/p.cols)][k%p.cols]).join(""); }
+function fwPaint(){
+  const p = XS.p, cells = $("#fw-grid").children, st = XS.state;
+  for(let k=0;k<cells.length;k++){ cells[k].style.background = ""; cells[k].classList.remove("sel","hint","fnd"); }
+  st.found.forEach(([wi,path]) => path.forEach(k => { cells[k].style.background = FWPAL[wi%FWPAL.length]; cells[k].classList.add("fnd"); }));
+  st.hintCells.forEach(k => cells[k] && cells[k].classList.add("hint"));
+  XS.path.forEach(k => cells[k].classList.add("sel"));
+  $("#fw-cur").textContent = XS.path.length ? fwLetters(XS.path) : (st.found.length+" із "+p.words.length+" слів знайдено");
+  const box = $("#fw-words"); box.innerHTML = "";
+  const doneIdx = new Map(st.found.map(([wi,path]) => [wi,path]));
+  p.words.forEach((w,wi) => {
+    const c = document.createElement("div"); c.className = "fwchip"+(doneIdx.has(wi)?" ok":"");
+    if(doneIdx.has(wi)){ c.textContent = w.w; c.style.background = FWPAL[wi%FWPAL.length]; }
+    else c.textContent = (XEMO[w.topic]||"")+" "+"▢".repeat(w.w.length);
+    box.appendChild(c);
+  });
+}
+function fwCellAt(x,y){
+  const el = document.elementFromPoint(x,y), c = el && el.closest ? el.closest(".fwc") : null; if(!c) return null;
+  const r = c.getBoundingClientRect(), dx = (x-(r.left+r.width/2))/r.width, dy = (y-(r.top+r.height/2))/r.height;
+  if(Math.abs(dx)>0.38 || Math.abs(dy)>0.38) return null;
+  return +c.dataset.k;
+}
+function fwAdj(a,b){ const n = XS.p.cols; return Math.abs(Math.floor(a/n)-Math.floor(b/n))<=1 && Math.abs(a%n-b%n)<=1 && a!==b; }
+$("#fw-grid").addEventListener("pointerdown", e => {
+  if(!XS || XS.k!=="fw" || XS.done) return;
+  const k = fwCellAt(e.clientX,e.clientY); if(k===null) return;
+  e.preventDefault(); XS.drag = true; XS.path = [k]; sound.tick(); fwPaint();
+});
+window.addEventListener("pointermove", e => {
+  if(!XS || XS.k!=="fw" || !XS.drag) return;
+  const k = fwCellAt(e.clientX,e.clientY); if(k===null) return;
+  const path = XS.path, last = path[path.length-1]; if(k===last) return;
+  if(path.length>1 && k===path[path.length-2]){ path.pop(); fwPaint(); return; }
+  if(!path.includes(k) && fwAdj(last,k)){ path.push(k); sound.tick(); fwPaint(); }
+});
+function fwRelease(){
+  if(!XS || XS.k!=="fw" || !XS.drag) return;
+  XS.drag = false;
+  const path = XS.path.slice(), word = fwLetters(path), rev = [...word].reverse().join("");
+  XS.path = [];
+  if(path.length>=2){
+    const done = new Set(XS.state.found.map(f => f[0]));
+    const wi = XS.p.words.findIndex((w,i) => !done.has(i) && (w.w===word || w.w===rev));
+    if(wi>=0){
+      XS.state.found.push([wi, path]); sound.ok(); haptic();
+      XS.state.hintCells = XS.state.hintCells.filter(k => !path.includes(k));
+      fwPaint(); xsave();
+      if(XS.state.found.length===XS.p.words.length) xWin("<p>Усі слова знайдено: <b>"+XS.p.words.length+"</b></p>");
+      return;
+    }
+    if(path.length>=3){ sound.err(); haptic("err"); }
+  }
+  fwPaint();
+}
+window.addEventListener("pointerup", fwRelease);
+window.addEventListener("pointercancel", fwRelease);
+$("#fw-hint").onclick = () => {
+  if(!XS || XS.k!=="fw" || XS.done) return;
+  if(XS.hints>=XHINTS){ sound.err(); toast("Підказки в цьому філворді закінчилися"); return; }
+  const done = new Set(XS.state.found.map(f => f[0]));
+  const rest = XS.p.words.map((w,i) => i).filter(i => !done.has(i)); if(!rest.length) return;
+  const wi = rest[Math.floor(Math.random()*rest.length)], w = XS.p.words[wi];
+  const cells = w.cells.slice(0,2).map(([r,c]) => r*XS.p.cols+c);
+  cells.forEach(k => { if(!XS.state.hintCells.includes(k)) XS.state.hintCells.push(k); });
+  XS.hints++; sound.ok(); xHintLabel(); fwPaint(); xsave();
+  toast("Підказка: слово «"+(XEMO[w.topic]||"")+" "+w.w.length+" літер» починається тут (−50 очок)");
+};
+
+/* ============ НОНОГРАМИ ============ */
+function ngRuns(arr){ const o = []; let n = 0; arr.forEach(v => { if(v===1) n++; else if(n){ o.push(n); n = 0; } }); if(n) o.push(n); return o.length ? o : [0]; }
+function ngInit(rec){
+  const p = XS.p, st = rec.state || {};
+  XS.state = {cells:(st.cells && st.cells.length===p.rows*p.cols) ? st.cells.slice() : Array(p.rows*p.cols).fill(0)};
+  XS.tool = 1; XS.drag = false; XS.paintVal = 1;
+  $("#ng-title").textContent = p.title+" · "+p.rows+"×"+p.cols;
+  $("#ng-tool").textContent = "■ Зафарбовую";
+  ngBuild(); ngPaint(); xHintLabel();
+}
+function ngBuild(){
+  const p = XS.p, g = $("#ng-grid"); g.innerHTML = "";
+  const mr = Math.max(...p.rowClues.map(c => c.length)), mc = Math.max(...p.colClues.map(c => c.length));
+  XS.mr = mr; XS.mc = mc;
+  g.style.gridTemplateColumns = "var(--lw) repeat("+p.cols+", var(--nc))";
+  g.style.gridTemplateRows = "var(--lh) repeat("+p.rows+", var(--nc))";
+  const corner = document.createElement("div"); corner.className = "ngcorner"; g.appendChild(corner);
+  XS.colEls = []; XS.rowEls = [];
+  p.colClues.forEach((cl,c) => { const d = document.createElement("div"); d.className = "ngcl col"+((c+1)%5===0&&c<p.cols-1?" r5":""); d.innerHTML = cl.map(n => "<i>"+n+"</i>").join(""); g.appendChild(d); XS.colEls.push(d); });
+  p.rowClues.forEach((cl,r) => {
+    const d = document.createElement("div"); d.className = "ngcl row"+((r+1)%5===0&&r<p.rows-1?" b5":""); d.innerHTML = cl.map(n => "<i>"+n+"</i>").join(""); g.appendChild(d); XS.rowEls.push(d);
+    for(let c=0;c<p.cols;c++){
+      const x = document.createElement("div"); x.className = "ngc"+((c+1)%5===0&&c<p.cols-1?" r5":"")+((r+1)%5===0&&r<p.rows-1?" b5":""); x.dataset.k = r*p.cols+c; g.appendChild(x);
+    }
+  });
+  XS.cellEls = [...g.querySelectorAll(".ngc")];
+}
+function ngLines(){
+  const p = XS.p, c = XS.state.cells, R = p.rows, C = p.cols;
+  const rowOk = [], colOk = [];
+  for(let r=0;r<R;r++){ const line = []; for(let x=0;x<C;x++) line.push(c[r*C+x]); rowOk.push(JSON.stringify(ngRuns(line))===JSON.stringify(p.rowClues[r])); }
+  for(let x=0;x<C;x++){ const line = []; for(let r=0;r<R;r++) line.push(c[r*C+x]); colOk.push(JSON.stringify(ngRuns(line))===JSON.stringify(p.colClues[x])); }
+  return {rowOk, colOk};
+}
+function ngPaint(){
+  const p = XS.p, c = XS.state.cells, {rowOk,colOk} = ngLines();
+  XS.cellEls.forEach((el,k) => { el.classList.toggle("f", c[k]===1); el.classList.toggle("x", c[k]===2); el.style.background = (XS.done && c[k]===1) ? p.color : ""; });
+  XS.rowEls.forEach((el,r) => el.classList.toggle("ok", rowOk[r]));
+  XS.colEls.forEach((el,x) => el.classList.toggle("ok", colOk[x]));
+  return rowOk.every(Boolean) && colOk.every(Boolean);
+}
+function ngCellAt(x,y){ const el = document.elementFromPoint(x,y), c = el && el.closest ? el.closest(".ngc") : null; return c ? +c.dataset.k : null; }
+function ngApply(k){
+  const c = XS.state.cells; if(c[k]===XS.paintVal) return;
+  c[k] = XS.paintVal;
+}
+$("#ng-grid").addEventListener("pointerdown", e => {
+  if(!XS || XS.k!=="ng" || XS.done) return;
+  const k = ngCellAt(e.clientX,e.clientY); if(k===null) return;
+  e.preventDefault();
+  const cur = XS.state.cells[k]; XS.paintVal = (cur===XS.tool) ? 0 : XS.tool; XS.drag = true;
+  ngApply(k); sound.tick(); ngPaint();
+});
+window.addEventListener("pointermove", e => {
+  if(!XS || XS.k!=="ng" || !XS.drag) return;
+  const k = ngCellAt(e.clientX,e.clientY); if(k===null) return;
+  if(XS.state.cells[k]!==XS.paintVal){ ngApply(k); ngPaint(); }
+});
+function ngRelease(){
+  if(!XS || XS.k!=="ng" || !XS.drag) return;
+  XS.drag = false; xsave();
+  if(ngPaint()) ngWin();
+}
+window.addEventListener("pointerup", ngRelease);
+window.addEventListener("pointercancel", ngRelease);
+function ngWin(){
+  const p = XS.p; XS.done = true; ngPaint();
+  xWin('<p style="font-size:44px;text-align:center;margin:4px 0">'+p.emoji+'</p><p style="text-align:center"><b>'+esc(p.name)+'</b><br><small>'+esc(p.theme)+'</small></p>');
+}
+$("#ng-tool").onclick = () => {
+  if(!XS) return; XS.tool = XS.tool===1 ? 2 : 1;
+  $("#ng-tool").textContent = XS.tool===1 ? "■ Зафарбовую" : "✕ Позначаю порожнє";
+};
+$("#ng-hint").onclick = () => {
+  if(!XS || XS.k!=="ng" || XS.done) return;
+  if(XS.hints>=XHINTS){ sound.err(); toast("Підказки в цій нонограмі закінчилися"); return; }
+  const p = XS.p, c = XS.state.cells, wrong = [];
+  for(let k=0;k<c.length;k++){
+    const want = p.solution[Math.floor(k/p.cols)][k%p.cols]==="#" ? 1 : 0;
+    if((want===1 && c[k]!==1) || (want===0 && c[k]===1)) wrong.push(k);
+  }
+  if(!wrong.length){ toast("Усе поки що вірно"); return; }
+  const k = wrong[Math.floor(Math.random()*wrong.length)];
+  c[k] = p.solution[Math.floor(k/p.cols)][k%p.cols]==="#" ? 1 : 2;
+  XS.hints++; sound.ok(); xHintLabel(); xsave();
+  if(ngPaint()) ngWin(); else toast("Підказка: −50 очок");
+};
+$("#ng-clear").onclick = () => {
+  if(!XS || XS.k!=="ng" || XS.done) return;
+  confirmBox("Очистити поле?", "Усі позначки в цій нонограмі буде стерто (підказки не повернуться).", "Очистити", () => { XS.state.cells.fill(0); ngPaint(); xsave(); });
+};
+
+/* ============ СУДОКУ ============ */
+function suInit(rec){
+  const p = XS.p, st = rec.state || {};
+  const giv = [...p.puzzle].map(Number);
+  XS.giv = giv; XS.sol = [...p.solution].map(Number);
+  XS.state = {board:(st.board && st.board.length===81) ? st.board.slice() : giv.slice(), hint:(st.hint||Array(81).fill(0)).slice()};
+  XS.sel = null; XS.bad = Array(81).fill(0);
+  $("#su-title").textContent = "Судоку №"+xnum(p);
+  $("#su-sub2").textContent = p.levelName+" · "+giv.filter(x=>x).length+" цифр на старті";
+  const g = $("#su-grid"); g.innerHTML = "";
+  for(let i=0;i<81;i++){
+    const d = document.createElement("div"); d.className = "suc"+(i%9%3===2&&i%9<8?" r3":"")+(Math.floor(i/9)%3===2&&i<72?" b3":""); d.dataset.k = i; g.appendChild(d);
+  }
+  const nums = $("#su-nums"); nums.innerHTML = "";
+  for(let n=1;n<=9;n++){ const b = document.createElement("button"); b.className = "sunum"; b.dataset.n = n; b.innerHTML = "<b>"+n+"</b><small></small>"; nums.appendChild(b); }
+  suPaint(); xHintLabel();
+}
+function suConflicts(){
+  const b = XS.state.board, bad = new Set();
+  const units = [];
+  for(let i=0;i<9;i++){ units.push([...Array(9)].map((_,j)=>i*9+j)); units.push([...Array(9)].map((_,j)=>j*9+i)); }
+  for(let br=0;br<3;br++) for(let bc=0;bc<3;bc++){ const u = []; for(let r=0;r<3;r++) for(let c=0;c<3;c++) u.push((br*3+r)*9+bc*3+c); units.push(u); }
+  units.forEach(u => { const seen = {}; u.forEach(i => { const v = b[i]; if(!v) return; (seen[v] = seen[v]||[]).push(i); }); Object.values(seen).forEach(a => { if(a.length>1) a.forEach(i => bad.add(i)); }); });
+  return bad;
+}
+function suPaint(){
+  const b = XS.state.board, cells = $("#su-grid").children, conf = suConflicts(), sel = XS.sel;
+  const sv = sel!==null ? b[sel] : 0;
+  for(let i=0;i<81;i++){
+    const el = cells[i]; el.textContent = b[i] ? b[i] : "";
+    let cls = "suc"+(i%9%3===2&&i%9<8?" r3":"")+(Math.floor(i/9)%3===2&&i<72?" b3":"");
+    if(XS.giv[i]) cls += " giv"; else if(XS.state.hint[i]) cls += " hnt"; else if(b[i]) cls += " usr";
+    if(sel!==null){
+      const r = Math.floor(i/9), c = i%9, sr = Math.floor(sel/9), sc = sel%9;
+      if(i===sel) cls += " cur";
+      else if(r===sr || c===sc || (Math.floor(r/3)===Math.floor(sr/3) && Math.floor(c/3)===Math.floor(sc/3))) cls += " peer";
+      if(sv && b[i]===sv && i!==sel) cls += " same";
+    }
+    if(conf.has(i)) cls += " conf";
+    if(XS.bad[i]) cls += " wrong";
+    el.className = cls;
+  }
+  const cnt = Array(10).fill(0); b.forEach(v => { if(v) cnt[v]++; });
+  [...$("#su-nums").children].forEach(btn => { const n = +btn.dataset.n, left = 9-cnt[n]; btn.querySelector("small").textContent = left>0 ? left : "✓"; btn.classList.toggle("full", left<=0); });
+}
+function suSet(v){
+  if(!XS || XS.k!=="su" || XS.done || XS.sel===null) { if(XS && XS.sel===null) toast("Спочатку торкнись клітинки"); return; }
+  const i = XS.sel; if(XS.giv[i] || XS.state.hint[i]) { sound.err(); return; }
+  XS.state.board[i] = v; XS.bad.fill(0); sound.tick(); suPaint(); xsave(); suCheckEnd();
+}
+function suCheckEnd(){
+  const b = XS.state.board; if(b.some(v => !v)) return;
+  const wrong = []; for(let i=0;i<81;i++) if(b[i]!==XS.sol[i]) wrong.push(i);
+  if(!wrong.length){ XS.done = true; suPaint(); xWin("<p>Усі 81 клітинка заповнена вірно.</p>"); return; }
+  wrong.forEach(i => { if(!XS.giv[i]) XS.bad[i] = 1; }); sound.err(); haptic("err"); suPaint();
+  toast("Є помилки: червоні цифри треба виправити");
+}
+$("#su-grid").addEventListener("click", e => { const c = e.target.closest(".suc"); if(!c || !XS || XS.k!=="su") return; XS.sel = +c.dataset.k; suPaint(); });
+$("#su-nums").addEventListener("click", e => { const b = e.target.closest(".sunum"); if(b) suSet(+b.dataset.n); });
+$("#su-erase").onclick = () => {
+  if(!XS || XS.k!=="su" || XS.done) return;
+  if(XS.sel===null){ toast("Спочатку торкнись клітинки"); return; }
+  const i = XS.sel; if(XS.giv[i] || XS.state.hint[i]){ sound.err(); toast("Цю цифру стерти не можна"); return; }
+  XS.state.board[i] = 0; XS.bad.fill(0); suPaint(); xsave();
+};
+$("#su-hint").onclick = () => {
+  if(!XS || XS.k!=="su" || XS.done) return;
+  if(XS.hints>=XHINTS){ sound.err(); toast("Підказки в цьому судоку закінчилися"); return; }
+  const b = XS.state.board;
+  let i = XS.sel;
+  if(i===null || XS.giv[i] || b[i]===XS.sol[i]){
+    const open = []; for(let k=0;k<81;k++) if(!XS.giv[k] && b[k]!==XS.sol[k]) open.push(k);
+    if(!open.length) return; i = open[Math.floor(Math.random()*open.length)];
+  }
+  b[i] = XS.sol[i]; XS.state.hint[i] = 1; XS.sel = i; XS.bad.fill(0); XS.hints++;
+  sound.ok(); haptic(); xHintLabel(); suPaint(); xsave(); suCheckEnd();
+  if(!XS.done) toast("Підказка: −50 очок. Лишилось: "+(XHINTS-XS.hints));
+};
+document.addEventListener("keydown", ev => {
+  if(!XS || XS.k!=="su" || !$("#s-su").classList.contains("on") || !$("#modal").classList.contains("hidden")) return;
+  if(ev.key>="1" && ev.key<="9") suSet(+ev.key);
+  else if(ev.key==="Backspace" || ev.key==="Delete" || ev.key==="0") $("#su-erase").onclick();
+  else if(XS.sel!==null){
+    const mv = {ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[ev.key];
+    if(mv){ const n = XS.sel+mv; if(n>=0 && n<81 && !(mv===1&&XS.sel%9===8) && !(mv===-1&&XS.sel%9===0)){ XS.sel = n; suPaint(); } }
+  }
+});
+
+/* ============ Розмітка ============ */
+function xlayout(){
+  if(!XS) return;
+  const W = window.innerWidth, H = window.innerHeight, p = XS.p, root = document.documentElement.style;
+  if(XS.k==="fw"){
+    const N = p.cols, cs = Math.max(26, Math.min(Math.floor((W-24)/N), 56, Math.floor((H-46-60-170)/N)));
+    $("#fw-grid").style.width = cs*N+"px"; $("#fw-grid").style.height = cs*p.rows+"px";
+    root.setProperty("--fwc", cs+"px");
+  } else if(XS.k==="ng"){
+    const mr = XS.mr||1, mc = XS.mc||1;
+    const csW = (W-20)/(p.cols+0.62*mr), csH = (H-46-150)/(p.rows+0.62*mc);
+    const cs = Math.max(14, Math.min(Math.floor(Math.min(csW,csH)), 40));
+    root.setProperty("--nc", cs+"px"); root.setProperty("--lw", Math.ceil(mr*cs*0.62)+"px"); root.setProperty("--lh", Math.ceil(mc*cs*0.62)+"px");
+  } else if(XS.k==="su"){
+    const side = Math.max(240, Math.floor(Math.min(W-20, H-46-34-52-92-20, 520)/9)*9);
+    $("#su-grid").style.width = $("#su-grid").style.height = side+"px";
+    root.setProperty("--sc", (side/9)+"px");
+  }
+}
+window.addEventListener("resize", xlayout);
+window.addEventListener("orientationchange", () => setTimeout(xlayout,150));
+
+/* ============ Кнопки меню ============ */
+$("#b-fw").onclick = () => xopenList("fw");
+$("#b-ng").onclick = () => xopenList("ng");
+$("#b-su").onclick = () => xopenList("su");
+function extraTotals(){
+  let score = 0, solved = 0; const o = {fw:0,ng:0,su:0};
+  ["fw","ng","su"].forEach(k => XL(k).forEach(p => { const r = SAVE[k] && SAVE[k][p.id]; if(r && r.best>0){ score += r.best; solved++; o[k]++; } }));
+  return Object.assign({score, solved}, o);
+}
+function extraFameLines(){
+  let h = "";
+  if(FW.length) h += "<br>Розв'язано філвордів: <b>"+extraTotals().fw+"</b> із "+FW.length;
+  if(NG.length) h += "<br>Розв'язано нонограм: <b>"+extraTotals().ng+"</b> із "+NG.length;
+  if(SU.length) h += "<br>Розв'язано судоку: <b>"+extraTotals().su+"</b> із "+SU.length;
+  return h;
+}
+</script>
+
 </body>
 </html>
