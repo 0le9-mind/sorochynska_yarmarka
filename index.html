@@ -192,6 +192,14 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .xact{display:flex;gap:6px;width:100%;max-width:520px;flex:0 0 40px}
 .xact button{flex:1;border:2px solid var(--line);background:var(--paper2);border-radius:8px;font-size:14px;font-weight:700;padding:0 2px}
 .xact button:active{background:var(--sel)}
+#s-pz{overflow:hidden;padding-bottom:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pz-board{border:3px solid var(--line);border-radius:4px;flex:0 0 auto;touch-action:none;box-shadow:3px 3px 0 var(--line)}
+.pztray{flex:0 0 188px;width:100%;display:grid;grid-template-rows:repeat(2,86px);grid-auto-flow:column;grid-auto-columns:86px;gap:4px;padding:4px;overflow-x:auto;overflow-y:hidden;background:var(--paper2);border:2px dashed var(--line);border-radius:10px;touch-action:pan-x;box-sizing:border-box;align-content:center;justify-content:safe center}
+.pzp{display:flex;align-items:center;justify-content:center;border-radius:8px;touch-action:none;cursor:grab}
+.pzp.sel{background:#ffd45a;box-shadow:inset 0 0 0 2px var(--line)}
+.pzghost{position:fixed;z-index:25;pointer-events:none;filter:drop-shadow(3px 6px 4px rgba(0,0,0,.45))}
+.issue .no img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
+.issue .no.pzth{width:56px;height:56px;padding:0;flex:0 0 56px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -212,6 +220,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
       <button class="btn sect" id="b-fw"><span class="ic">🔤</span><span class="tt">Філворди<small id="fw-sub"></small></span></button>
       <button class="btn sect" id="b-ng"><span class="ic">🖼️</span><span class="tt">Нонограми<small id="ng-sub"></small></span></button>
       <button class="btn sect" id="b-su"><span class="ic">🔢</span><span class="tt">Судоку<small id="su-sub"></small></span></button>
+      <button class="btn sect" id="b-pz"><span class="ic">🎨</span><span class="tt">Пазли<small id="pz-sub0"></small></span></button>
       <button class="btn" id="b-help">📜 Як грати</button>
       <button class="btn" id="b-fame">🏆 Зал слави</button>
       <button class="btn" id="b-settings">⚙️ Налаштування</button>
@@ -279,6 +288,17 @@ button{font-family:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <!-- ПАЗЛ -->
+  <section class="screen" id="s-pz">
+    <div class="head"><button class="icon" id="pz-back">←</button><h2 id="pz-title">Пазл</h2><div class="time" id="pz-time">00:00</div></div>
+    <div class="xbody">
+      <div class="susub" id="pz-sub"></div>
+      <canvas id="pz-board" width="300" height="300"></canvas>
+      <div class="xact"><button id="pz-view">👁 Зразок</button><button id="pz-hint">💡 Підказка (3)</button></div>
+      <div class="pztray" id="pz-tray"></div>
+    </div>
+  </section>
+
   <!-- ЯК ГРАТИ -->
   <section class="screen" id="s-help">
     <div class="head"><button class="icon" data-back>←</button><h2>📜 Як грати</h2></div>
@@ -297,7 +317,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
       <p><b>Філворди.</b> Під сіткою написані всі слова на одну тему — знайди їх у сітці. Веди пальцем по сусідніх літерах вгору, вниз, вліво чи вправо (без діагоналей; слово може повертати під кутом) і відпусти. Знайдене слово забарвиться й закреслиться. Підказка підсвічує дві перші літери одного зі слів.</p>
       <p><b>Нонограми.</b> Числа ліворуч і зверху показують довжини груп зафарбованих клітинок у рядку чи стовпчику, між групами є хоча б одна порожня. Кнопка «■/✕» перемикає зафарбовування й позначку порожніх клітинок. Можна вести пальцем, щоб зафарбувати кілька клітинок. Коли рядок чи стовпчик складений правильно, його числа тьмяніють. Після розв'язання відкривається назва малюнка.</p>
       <p><b>Судоку.</b> Чотири рівні: Новачок, Любитель, Майстер, Експерт. Заповни сітку так, щоб у кожному рядку, стовпчику й квадраті 3×3 були цифри від 1 до 9 без повторів. Торкнись клітинки, потім цифри внизу (під цифрою видно, скільки таких ще лишилось). «🧽 Ластик» стирає вибрану цифру, «💡 Підказка» вписує правильну (3 на судоку). Однакові цифри в одному ряду підсвічуються червоним.</p>
-      <p><b>Очки:</b> старт 1000. Мінус 1 за кожні 3 секунди, мінус 50 за підказку (їх 5 на кожен сканворд і кросворд, по 3 у філвордах, нонограмах і судоку), мінус 20 за перевірку, у якій знайшлися помилки. Мінімум — 100.</p>
+      <p><b>Пазли.</b> 25 картинок, кожна у трьох рівнях: простий (9 деталей), середній (16) і складний (36). Потягни деталь знизу вгору на її місце: якщо місце правильне, вона стане. Можна й інакше: торкнись деталі, а потім клітинки на полі. Лоток із деталями гортається вбік. «👁 Зразок» показує всю картинку, «💡 Підказка» ставить одну деталь (3 на пазл).</p>
+      <p><b>Очки:</b> старт 1000. Мінус 1 за кожні 3 секунди, мінус 50 за підказку (їх 5 на кожен сканворд і кросворд, по 3 у філвордах, нонограмах, судоку й пазлах), мінус 20 за перевірку, у якій знайшлися помилки. Мінімум — 100.</p>
       <p>Прогрес зберігається сам. Можна вийти й повернутися будь-коли.</p>
     </div>
   </section>
@@ -348,8 +369,8 @@ let timer = null;
 let stack = ["s-menu"];  // історія екранів
 
 function loadSave(){
-  try{ const o = JSON.parse(localStorage.getItem(SAVE_KEY)); if(o && typeof o==="object") return Object.assign({sound:true,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},lastX:{}}, o); }catch(e){}
-  return {sound:true,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},lastX:{}};
+  try{ const o = JSON.parse(localStorage.getItem(SAVE_KEY)); if(o && typeof o==="object") return Object.assign({sound:true,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},pz:{},lastX:{}}, o); }catch(e){}
+  return {sound:true,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},pz:{},lastX:{}};
 }
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); }catch(e){} }
 
@@ -903,9 +924,9 @@ function totals(){
   let sw = 0, cw = 0;
   DATA.forEach(p => { const r = SAVE.issues[p.id]; if(r && (r.best>0)){ score += r.best; solved++; sw++; } });
   CW.forEach(p => { const r = SAVE.cw[p.id]; if(r && (r.best>0)){ score += r.best; solved++; cw++; } });
-  let fw = 0, ng = 0, su = 0;
-  if(typeof extraTotals==="function"){ const x = extraTotals(); score += x.score; solved += x.solved; fw = x.fw; ng = x.ng; su = x.su; }
-  return {score, solved, sw, cw, fw, ng, su};
+  let fw = 0, ng = 0, su = 0, pz = 0;
+  if(typeof extraTotals==="function"){ const x = extraTotals(); score += x.score; solved += x.solved; fw = x.fw; ng = x.ng; su = x.su; pz = x.pz; }
+  return {score, solved, sw, cw, fw, ng, su, pz};
 }
 function fbBase(){ return CFG.FIREBASE_DB_URL ? CFG.FIREBASE_DB_URL.replace(/\/+$/,"") : ""; }
 async function pushScore(){
@@ -969,7 +990,7 @@ $("#b-help").onclick = () => show("s-help");
 $("#b-fame").onclick = () => { show("s-fame"); renderFame(); };
 $("#b-settings").onclick = () => { $("#t-sound").classList.toggle("on", !!SAVE.sound); $("#ver").textContent = CFG.VERSION; show("s-settings"); };
 $("#t-sound").onclick = () => { SAVE.sound = !SAVE.sound; persist(); $("#t-sound").classList.toggle("on", !!SAVE.sound); if(SAVE.sound) sound.ok(); };
-$("#b-reset").onclick = () => confirmBox("Скинути прогрес?", "Усі результати й розгадані сканворди, кросворди, філворди, нонограми та судоку на цьому пристрої буде стерто.", "Так, скинути", () => { SAVE = {sound:SAVE.sound,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},lastX:{}}; persist(); toast("Прогрес скинуто"); renderMenu(); });
+$("#b-reset").onclick = () => confirmBox("Скинути прогрес?", "Усі результати й розгадані сканворди, кросворди, філворди, нонограми, судоку та пазли на цьому пристрої буде стерто.", "Так, скинути", () => { SAVE = {sound:SAVE.sound,last:null,issues:{},cw:{},lastCw:null,lastMode:"sw",fw:{},ng:{},su:{},pz:{},lastX:{}}; persist(); toast("Прогрес скинуто"); renderMenu(); });
 
 /* ============ Старт ============ */
 (async function init(){
@@ -982,18 +1003,18 @@ $("#b-reset").onclick = () => confirmBox("Скинути прогрес?", "Ус
 <script>
 "use strict";
 /* ============ Нові розділи: філворди, нонограми, судоку ============ */
-const XFILES = {fw:"fillwords.json", ng:"nonograms.json", su:"sudoku.json"};
-const XNAME = {fw:"філворд", ng:"нонограма", su:"судоку"};
-const XTITLE = {fw:"🔤 Філворди", ng:"🖼️ Нонограми", su:"🔢 Судоку"};
+const XFILES = {fw:"fillwords.json", ng:"nonograms.json", su:"sudoku.json", pz:"puzzles.json"};
+const XNAME = {fw:"філворд", ng:"нонограма", su:"судоку", pz:"пазл"};
+const XTITLE = {fw:"🔤 Філворди", ng:"🖼️ Нонограми", su:"🔢 Судоку", pz:"🎨 Пазли"};
 const XEMO = Object.assign({"Гоголь":"🪶"}, EMO);
 const XHINTS = 3;
 const FWPAL = ["#ffd9a8","#cfe8ff","#d9f2c4","#f3cfe8","#fff0a8","#d6d0f5","#c8f0ea","#ffcfc4","#e6e0b8","#cbd8f7","#e9d3bf","#d0ecd0"];
 let FW = [], NG = [], SU = [], SULV = [];
 let XS = null, XKIND = null, XLEVEL = "novice", xtimer = null;
 
-const XL = k => k==="fw" ? FW : (k==="ng" ? NG : SU);
+const XL = k => k==="fw" ? FW : (k==="ng" ? NG : (k==="su" ? SU : PZ));
 function xhash(str){ let h = 5381; for(let i=0;i<str.length;i++) h = ((h*33) ^ str.charCodeAt(i)) >>> 0; return String(h); }
-const xsigOf = (k,p) => xhash(k==="fw" ? p.grid.join("|") : (k==="ng" ? p.solution.join("|") : p.puzzle));
+const xsigOf = (k,p) => xhash(k==="fw" ? p.grid.join("|") : (k==="ng" ? p.solution.join("|") : (k==="su" ? p.puzzle : p.N+p.svg)));
 const xnum = p => p.n || p.id;
 
 async function loadExtra(){
@@ -1002,10 +1023,11 @@ async function loadExtra(){
   const b = await get(XFILES.ng); NG = Array.isArray(b) ? b : [];
   const c = await get(XFILES.su); SULV = Array.isArray(c) ? c : [];
   SU = SULV.flatMap(L => (L.puzzles||[]).map(p => Object.assign({}, p, {level:L.key, levelName:L.name})));
-  ["fw","ng","su"].forEach(k => { if(!SAVE[k]) SAVE[k] = {}; });
+  const d = await get(XFILES.pz); PZ = Array.isArray(d) ? pzBuild(d) : [];
+  ["fw","ng","su","pz"].forEach(k => { if(!SAVE[k]) SAVE[k] = {}; });
   if(!SAVE.lastX) SAVE.lastX = {};
   let ch = false;
-  ["fw","ng","su"].forEach(k => XL(k).forEach(p => {
+  ["fw","ng","su","pz"].forEach(k => XL(k).forEach(p => {
     p._sig = xsigOf(k,p);
     const r = SAVE[k][p.id];
     if(r && r.sig !== p._sig){ SAVE[k][p.id] = {state:null,time:0,hints:0,done:false,best:r.best||0,bestTime:r.bestTime||0,sig:p._sig}; ch = true; }
@@ -1025,6 +1047,7 @@ function xreset(k,id){
 // скільки зроблено / скільки всього (для смужки прогресу)
 function xprog(k,p,r){
   if(!r || !r.state) return [0,1];
+  if(k==="pz") return [(r.state.placed||[]).length, p.N*p.N];
   if(k==="fw") return [(r.state.found||[]).length, p.words.length];
   if(k==="ng"){ let t = 0, d = 0; p.solution.forEach((row,y) => [...row].forEach((c,x) => { if(c==="#"){ t++; if((r.state.cells||[])[y*p.cols+x]===1) d++; } })); return [d,t]; }
   let t = 0, d = 0; for(let i=0;i<81;i++){ if(p.puzzle[i]==="0"){ t++; if((r.state.board||[])[i]) d++; } } return [d,t];
@@ -1032,20 +1055,21 @@ function xprog(k,p,r){
 
 /* ---------- меню та списки ---------- */
 function renderExtraMenu(){
-  [["fw","#fw-sub","#b-fw"],["ng","#ng-sub","#b-ng"],["su","#su-sub","#b-su"]].forEach(([k,sub,btn]) => {
+  [["fw","#fw-sub","#b-fw"],["ng","#ng-sub","#b-ng"],["su","#su-sub","#b-su"],["pz","#pz-sub0","#b-pz"]].forEach(([k,sub,btn]) => {
     const L = XL(k), n = L.filter(p => SAVE[k] && SAVE[k][p.id] && SAVE[k][p.id].done).length;
     $(sub).textContent = L.length ? "Розв'язано "+n+" із "+L.length : "немає даних";
     $(btn).disabled = !L.length;
   });
 }
 function extraContinue(){
-  const k = SAVE.lastMode; if(!["fw","ng","su"].includes(k)) return null;
+  const k = SAVE.lastMode; if(!["fw","ng","su","pz"].includes(k)) return null;
   const id = SAVE.lastX && SAVE.lastX[k], p = XL(k).find(x => x.id===id); if(!p) return null;
   const r = SAVE[k][id]; if(!r || r.done || !r.state) return null;
   return {text:"▶ Продовжити ("+XNAME[k]+" №"+xnum(p)+")", fn:() => xstart(k,id)};
 }
 function renderXList(k, lv){
   XKIND = k; if(k==="su") XLEVEL = lv || XLEVEL || "novice";
+  if(k==="pz" && PZL.some(L => L.key===lv)) PZLEVEL = lv;
   $("#xlTitle").textContent = XTITLE[k];
   const body = $("#xlBody"); body.innerHTML = "";
   if(k==="su"){
@@ -1059,20 +1083,32 @@ function renderXList(k, lv){
     });
     body.appendChild(tabs);
   }
-  const list = k==="su" ? SU.filter(p => p.level===XLEVEL) : XL(k);
+  if(k==="pz"){
+    const tabs = document.createElement("div"); tabs.className = "xtabs";
+    PZL.forEach(L => {
+      const all = PZ.filter(p => p.level===L.key), dn = all.filter(p => SAVE.pz[p.id] && SAVE.pz[p.id].done).length;
+      const b = document.createElement("button"); b.className = "xtab"+(L.key===PZLEVEL?" on":"");
+      b.innerHTML = L.name+" "+L.N+"×"+L.N+"<small>"+dn+"/"+all.length+"</small>";
+      b.onclick = () => renderXList("pz", L.key);
+      tabs.appendChild(b);
+    });
+    body.appendChild(tabs);
+  }
+  const list = k==="su" ? SU.filter(p => p.level===XLEVEL) : (k==="pz" ? PZ.filter(p => p.level===PZLEVEL) : XL(k));
   let firstOpen = null;
   list.forEach(p => {
     const rec = SAVE[k][p.id] || {}, [d,t] = xprog(k,p,rec);
     let title, status, pct;
     if(k==="fw") title = p.title+" · "+p.rows+"×"+p.cols;
     else if(k==="ng") title = p.title+" · "+p.rows+"×"+p.cols+(rec.done ? " · "+p.name+" "+p.emoji : " · ???");
+    else if(k==="pz") title = p.emoji+" "+p.title;
     else title = "Судоку · "+p.levelName;
     if(rec.done){ status = "✓ Розв'язано · "+rec.best+" очок · "+fmt(rec.bestTime||0); pct = 100; }
     else if(rec.state && d>0){ status = "У процесі · "+d+" із "+t; pct = Math.round(d/t*100); }
-    else { status = k==="fw" ? p.words.length+" слів · нова" : (k==="ng" ? p.theme+" · нова" : (81-(p.puzzle.match(/0/g)||[]).length)+" цифр на старті · нова"); pct = 0; }
+    else { status = k==="fw" ? p.words.length+" слів · нова" : (k==="ng" ? p.theme+" · нова" : (k==="pz" ? p.theme+" · "+p.N*p.N+" деталей" : (81-(p.puzzle.match(/0/g)||[]).length)+" цифр на старті · нова")); pct = 0; }
     const el = document.createElement("div"); el.className = "issue";
     if(!firstOpen && !rec.done) firstOpen = el;
-    el.innerHTML = '<div class="no">'+xnum(p)+'</div><div class="mid"><div class="t">'+esc(title)+'</div><div class="s">'+esc(status)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+    el.innerHTML = (k==="pz" ? '<div class="no pzth"><img alt="" loading="lazy" src="'+pzUrl(p)+'"></div>' : '<div class="no">'+xnum(p)+'</div>')+'<div class="mid"><div class="t">'+esc(title)+'</div><div class="s">'+esc(status)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
     if(rec.done || (rec.state && d>0)){
       const rs = document.createElement("button"); rs.className = "rs"; rs.textContent = "↺";
       rs.onclick = ev => { ev.stopPropagation(); confirmBox("Почати заново?", "Поточний прогрес буде стерто"+(rec.done?" (найкращий результат збережеться).":"."), "Так, заново", () => { xreset(k,p.id); renderXList(k,XLEVEL); }); };
@@ -1094,7 +1130,7 @@ function xstart(k,id){
   const rec = xrec(k,id);
   XS = {k, id, p, time:rec.time||0, hints:rec.hints||0, done:false};
   SAVE.lastMode = k; SAVE.lastX = SAVE.lastX || {}; SAVE.lastX[k] = id; persist();
-  if(k==="fw") fwInit(rec); else if(k==="ng") ngInit(rec); else suInit(rec);
+  if(k==="fw") fwInit(rec); else if(k==="ng") ngInit(rec); else if(k==="su") suInit(rec); else pzInit(rec);
   $("#"+k+"-time").textContent = fmt(XS.time);
   xshow("s-"+k); xStartTimer();
 }
@@ -1114,7 +1150,7 @@ function xStartTimer(){
 }
 function xStopTimer(){ if(xtimer){ clearInterval(xtimer); xtimer = null; } }
 document.addEventListener("visibilitychange", () => { if(document.hidden) xsave(); });
-["fw","ng","su"].forEach(k => { $("#"+k+"-back").onclick = () => { xsave(); xStopTimer(); back(); }; });
+["fw","ng","su","pz"].forEach(k => { $("#"+k+"-back").onclick = () => { if(k==="pz") pzDrop(); xsave(); xStopTimer(); back(); }; });
 function xHintLabel(){ const left = Math.max(0, XHINTS-(XS?XS.hints:0)); const b = $("#"+XS.k+"-hint"); b.textContent = "💡 Підказка ("+left+")"; b.style.opacity = left ? "1" : ".45"; }
 function xWin(extra){
   XS.done = true; xStopTimer();
@@ -1123,15 +1159,15 @@ function xWin(extra){
   rec.done = true; rec.state = XS.state; rec.time = XS.time; rec.hints = XS.hints;
   if(record){ rec.best = score; rec.bestTime = XS.time; }
   persist(); pushScore(); sound.win();
-  const list = k==="su" ? SU : XL(k);
+  const list = XL(k);
   let nxt = null;
   if(k==="su"){ const same = SU.filter(p => p.level===XS.p.level), i = same.findIndex(p => p.id===XS.id); nxt = same[i+1] || SU[SU.findIndex(p => p.id===XS.id)+1] || null; }
-  else { const i = list.findIndex(p => p.id===XS.id); nxt = list[i+1] || null; }
+  else { const same = k==="pz" ? list.filter(p => p.level===XS.p.level) : list, i = same.findIndex(p => p.id===XS.id); nxt = same[i+1] || null; }
   const btns = [];
   if(nxt) btns.push({text:"▶ Далі: "+XNAME[k]+" №"+xnum(nxt), primary:true, fn:() => { const r = SAVE[k][nxt.id]; if(r && r.done) xreset(k,nxt.id); xstart(k,nxt.id); }});
   btns.push({text:"До списку", fn:() => { xshow("s-xlist"); stack = ["s-menu","s-xlist"]; renderXList(k,XLEVEL); }});
   btns.push({text:"До меню", fn:() => { stack = ["s-menu"]; show("s-menu",false); renderMenu(); }});
-  const head = {fw:"Філворд розв'язано!", ng:"Нонограму розв'язано!", su:"Судоку розв'язано!"}[k];
+  const head = {fw:"Філворд розв'язано!", ng:"Нонограму розв'язано!", su:"Судоку розв'язано!", pz:"Пазл складено!"}[k];
   setTimeout(() => openModal("<h3>🎉 "+head+"</h3>"+(extra||"")+"<p>Час: <b>"+fmt(XS.time)+"</b> · підказок: <b>"+XS.hints+"</b></p><p>Очки: <b>"+score+"</b>"+(record?" — новий рекорд! 🏅":" (рекорд: "+rec.best+")")+"</p>", btns), 450);
 }
 
@@ -1410,6 +1446,9 @@ function xlayout(){
     const csW = (W-20)/(p.cols+0.62*mr), csH = (H-46-150)/(p.rows+0.62*mc);
     const cs = Math.max(14, Math.min(Math.floor(Math.min(csW,csH)), 40));
     root.setProperty("--nc", cs+"px"); root.setProperty("--lw", Math.ceil(mr*cs*0.62)+"px"); root.setProperty("--lh", Math.ceil(mc*cs*0.62)+"px");
+  } else if(XS.k==="pz"){
+    const N = p.N, side = Math.max(210, Math.min(W-24, H-46-30-48-188-40, 520)), cs = Math.floor(side/N);
+    if(pzG && pzG.cs!==cs){ pzG.cs = cs; pzDraw(); }
   } else if(XS.k==="su"){
     const side = Math.max(240, Math.floor(Math.min(W-20, H-46-34-52-92-20, 520)/9)*9);
     $("#su-grid").style.width = $("#su-grid").style.height = side+"px";
@@ -1424,8 +1463,8 @@ $("#b-fw").onclick = () => xopenList("fw");
 $("#b-ng").onclick = () => xopenList("ng");
 $("#b-su").onclick = () => xopenList("su");
 function extraTotals(){
-  let score = 0, solved = 0; const o = {fw:0,ng:0,su:0};
-  ["fw","ng","su"].forEach(k => XL(k).forEach(p => { const r = SAVE[k] && SAVE[k][p.id]; if(r && r.best>0){ score += r.best; solved++; o[k]++; } }));
+  let score = 0, solved = 0; const o = {fw:0,ng:0,su:0,pz:0};
+  ["fw","ng","su","pz"].forEach(k => XL(k).forEach(p => { const r = SAVE[k] && SAVE[k][p.id]; if(r && r.best>0){ score += r.best; solved++; o[k]++; } }));
   return Object.assign({score, solved}, o);
 }
 function extraFameLines(){
@@ -1433,8 +1472,181 @@ function extraFameLines(){
   if(FW.length) h += "<br>Розв'язано філвордів: <b>"+extraTotals().fw+"</b> із "+FW.length;
   if(NG.length) h += "<br>Розв'язано нонограм: <b>"+extraTotals().ng+"</b> із "+NG.length;
   if(SU.length) h += "<br>Розв'язано судоку: <b>"+extraTotals().su+"</b> із "+SU.length;
+  if(PZ.length) h += "<br>Складено пазлів: <b>"+extraTotals().pz+"</b> із "+PZ.length;
   return h;
 }
+/* ============ Пазли ============ */
+const PZL = [{key:"easy",name:"Простий",N:3},{key:"mid",name:"Середній",N:4},{key:"hard",name:"Складний",N:6}];
+let PZ = [], PZLEVEL = "easy", pzG = null;
+const PZM = 0.22; // запас під виступи деталі (частка клітинки)
+function pzBuild(list){
+  return PZL.flatMap((L,i) => list.map(p => Object.assign({}, p, {id:(i+1)*1000+p.id, n:p.id, N:L.N, level:L.key, levelName:L.name})));
+}
+function pzUrl(p){ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(p.svg); }
+function pzEdges(p){
+  let s = p.n*97 + p.N;
+  const rnd = () => (s = (s*48271) % 2147483647) % 2 ? 1 : -1;
+  for(let i=0;i<5;i++) rnd();
+  const h = [], v = [];
+  for(let r=0;r<p.N-1;r++){ h[r] = []; for(let c=0;c<p.N;c++) h[r][c] = rnd(); }
+  for(let r=0;r<p.N;r++){ v[r] = []; for(let c=0;c<p.N-1;c++) v[r][c] = rnd(); }
+  return {h,v};
+}
+function pzPath(ctx, k, x, y, cs){
+  const N = pzG.N, r = Math.floor(k/N), c = k%N, E = pzG.edges;
+  const side = (ax,ay,bx,by,s) => {
+    if(!s){ ctx.lineTo(bx,by); return; }
+    const dx = bx-ax, dy = by-ay, nx = dy*s, ny = -dx*s; // нормаль назовні
+    const P = (t,n) => [ax+dx*t+nx*n, ay+dy*t+ny*n];
+    ctx.lineTo(...P(.36,0));
+    ctx.bezierCurveTo(...P(.43,0), ...P(.41,.05), ...P(.38,.10));
+    ctx.bezierCurveTo(...P(.31,.23), ...P(.69,.23), ...P(.62,.10));
+    ctx.bezierCurveTo(...P(.59,.05), ...P(.57,0), ...P(.64,0));
+    ctx.lineTo(bx,by);
+  };
+  ctx.beginPath(); ctx.moveTo(x,y);
+  side(x,y, x+cs,y, r ? -E.h[r-1][c] : 0);
+  side(x+cs,y, x+cs,y+cs, c<N-1 ? E.v[r][c] : 0);
+  side(x+cs,y+cs, x,y+cs, r<N-1 ? E.h[r][c] : 0);
+  side(x,y+cs, x,y, c ? -E.v[r][c-1] : 0);
+  ctx.closePath();
+}
+// деталь k розміром клітинки cs (CSS px)
+function pzPiece(k, cs){
+  const G = pzG, dpr = Math.min(3, window.devicePixelRatio||1), m = cs*PZM, S = cs+2*m, N = G.N;
+  const cv = document.createElement("canvas"); cv.width = cv.height = Math.round(S*dpr);
+  cv.style.width = cv.style.height = S+"px";
+  const x = cv.getContext("2d"); x.scale(dpr,dpr);
+  const r = Math.floor(k/N), c = k%N;
+  x.save(); pzPath(x, k, m, m, cs); x.clip(); x.drawImage(G.img, m-c*cs, m-r*cs, N*cs, N*cs); x.restore();
+  pzPath(x, k, m, m, cs); x.lineWidth = 2.2; x.strokeStyle = "rgba(20,15,10,.75)"; x.stroke();
+  pzPath(x, k, m+.8, m+.8, cs-1.6); x.lineWidth = 1; x.strokeStyle = "rgba(255,255,255,.55)"; x.stroke();
+  return cv;
+}
+function pzInit(rec){
+  const p = XS.p, N = p.N, all = [...Array(N*N).keys()];
+  const st = rec.state && Array.isArray(rec.state.placed) ? rec.state : null;
+  let order = st && Array.isArray(st.order) && st.order.length===N*N ? st.order.slice() : null;
+  if(!order){ order = all.slice(); for(let i=order.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [order[i],order[j]] = [order[j],order[i]]; } }
+  XS.state = {placed: st ? st.placed.slice() : [], order};
+  pzDrop();
+  pzG = {N, p, sel:null, img:new Image(), edges:null, cs:0, ready:false};
+  pzG.edges = pzEdges(p);
+  const g = pzG;
+  g.img.onload = () => { if(g!==pzG) return; g.ready = true; pzDraw(); };
+  g.img.src = pzUrl(p);
+  $("#pz-title").textContent = "Пазл №"+p.n+" · "+N+"×"+N;
+  $("#pz-board").getContext("2d").clearRect(0,0,9999,9999);
+  $("#pz-tray").innerHTML = ""; $("#pz-tray").scrollLeft = 0;
+  xHintLabel();
+  try{ tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); }catch(e){}
+}
+function pzDraw(){ pzBoard(); pzTray(); }
+function pzBoard(){
+  const G = pzG; if(!G || !G.ready || !G.cs) return;
+  const cs = G.cs, N = G.N, side = cs*N, dpr = Math.min(3, window.devicePixelRatio||1), cv = $("#pz-board");
+  cv.width = cv.height = Math.round(side*dpr); cv.style.width = cv.style.height = side+"px";
+  const x = cv.getContext("2d"); x.scale(dpr,dpr);
+  x.fillStyle = "#fffdf6"; x.fillRect(0,0,side,side);
+  x.globalAlpha = N===3 ? .22 : (N===4 ? .16 : .12); x.drawImage(G.img,0,0,side,side); x.globalAlpha = 1;
+  for(let k=0;k<N*N;k++){ pzPath(x, k, (k%N)*cs, Math.floor(k/N)*cs, cs); x.lineWidth = 1; x.strokeStyle = "rgba(42,38,32,.28)"; x.stroke(); }
+  XS.state.placed.forEach(k => {
+    const r = Math.floor(k/N), c = k%N, m = cs*PZM;
+    x.drawImage(pzPiece(k,cs), c*cs-m, r*cs-m, cs+2*m, cs+2*m);
+  });
+  $("#pz-sub").textContent = XS.state.placed.length+" із "+N*N+" деталей · "+G.p.title;
+}
+function pzTray(){
+  const G = pzG; if(!G || !G.ready) return;
+  const tray = $("#pz-tray"), left = tray.scrollLeft; tray.innerHTML = "";
+  const cs = 82/(1+2*PZM);
+  XS.state.order.forEach(k => {
+    if(XS.state.placed.includes(k)) return;
+    const el = document.createElement("div"); el.className = "pzp"+(G.sel===k?" sel":""); el.dataset.k = k;
+    el.appendChild(pzPiece(k,cs));
+    el.addEventListener("pointerdown", ev => pzDown(ev,k,el));
+    el.addEventListener("contextmenu", ev => ev.preventDefault());
+    tray.appendChild(el);
+  });
+  tray.scrollLeft = left;
+}
+let pzD = null, pzFling = 0;
+function pzDrop(){
+  if(!pzD) return;
+  if(pzD.ghost) pzD.ghost.remove();
+  pzD.el.style.opacity = "";
+  window.removeEventListener("pointermove", pzMove); window.removeEventListener("pointerup", pzUp); window.removeEventListener("pointercancel", pzCancel);
+  pzD = null;
+}
+function pzDown(ev,k,el){
+  if(XS.done || pzD || (ev.button && ev.button!==0)) return;
+  pzD = {k, el, id:ev.pointerId, x:ev.clientX, y:ev.clientY, ghost:null, mouse:ev.pointerType==="mouse", scroll:null, v:0, lx:ev.clientX};
+  cancelAnimationFrame(pzFling);
+  window.addEventListener("pointermove", pzMove); window.addEventListener("pointerup", pzUp); window.addEventListener("pointercancel", pzCancel);
+}
+function pzMove(ev){
+  const D = pzD; if(!D || ev.pointerId!==D.id) return;
+  const dx = ev.clientX-D.x, dy = ev.clientY-D.y;
+  if(!D.ghost){
+    const tray = $("#pz-tray");
+    if(D.scroll===null && !D.ghost){
+      if(Math.hypot(dx,dy)<9) return;
+      // майже горизонтальний рух пальцем — гортаємо лоток, інакше тягнемо деталь
+      if(!D.mouse && -dy < Math.abs(dx)*.35) D.scroll = tray.scrollLeft;
+    }
+    // палець пішов угору під час гортання — значить, несуть деталь на поле
+    if(D.scroll!==null && dy < -48) D.scroll = null;
+    if(D.scroll!==null){ tray.scrollLeft = D.scroll-dx; D.v = D.lx-ev.clientX; D.lx = ev.clientX; return; }
+    D.ghost = pzPiece(D.k, pzG.cs); D.ghost.className = "pzghost"; document.body.appendChild(D.ghost); D.el.style.opacity = ".25";
+  }
+  ev.preventDefault();
+  const S = pzG.cs*(1+2*PZM), lift = D.mouse ? 0 : pzG.cs*.5+24;
+  D.cx = ev.clientX; D.cy = ev.clientY-lift;
+  D.ghost.style.left = (D.cx-S/2)+"px"; D.ghost.style.top = (D.cy-S/2)+"px";
+}
+function pzCancel(ev){ if(pzD && ev.pointerId===pzD.id) pzDrop(); }
+function pzUp(ev){
+  const D = pzD; if(!D || ev.pointerId!==D.id) return;
+  if(D.scroll!==null){ // доїжджаємо за інерцією
+    let v = D.v; const tray = $("#pz-tray"); pzDrop();
+    const step = () => { if(Math.abs(v)<1) return; tray.scrollLeft += v; v *= .93; pzFling = requestAnimationFrame(step); };
+    step(); return;
+  }
+  if(!D.ghost){ // просто торкання — вибрати деталь
+    const tap = Math.hypot(ev.clientX-D.x, ev.clientY-D.y)<10;
+    pzDrop();
+    if(tap){ pzG.sel = pzG.sel===D.k ? null : D.k; document.querySelectorAll(".pzp").forEach(e => e.classList.toggle("sel", +e.dataset.k===pzG.sel)); haptic(); }
+    return;
+  }
+  const b = $("#pz-board").getBoundingClientRect(), N = pzG.N, cs = pzG.cs;
+  const tx = b.left+(D.k%N+.5)*cs, ty = b.top+(Math.floor(D.k/N)+.5)*cs;
+  const hit = Math.hypot(D.cx-tx, D.cy-ty) < cs*.45;
+  const onBoard = D.cx>b.left && D.cx<b.right && D.cy>b.top && D.cy<b.bottom;
+  pzDrop();
+  if(hit) pzPlace(D.k); else if(onBoard) haptic("err");
+}
+$("#pz-board").addEventListener("click", ev => {
+  if(!XS || XS.done || XS.k!=="pz" || !pzG.cs) return;
+  if(pzG.sel===null){ toast("Спочатку обери деталь унизу"); return; }
+  const b = $("#pz-board").getBoundingClientRect(), N = pzG.N;
+  const c = Math.floor((ev.clientX-b.left)/pzG.cs), r = Math.floor((ev.clientY-b.top)/pzG.cs);
+  if(r*N+c===pzG.sel) pzPlace(pzG.sel); else { haptic("err"); toast("Ця деталь не звідси"); }
+});
+function pzPlace(k){
+  if(XS.done || XS.state.placed.includes(k)) return;
+  XS.state.placed.push(k); if(pzG.sel===k) pzG.sel = null;
+  haptic(); pzDraw(); xsave();
+  if(XS.state.placed.length===pzG.N*pzG.N) xWin('<img alt="" style="width:100%;border:3px solid var(--line);border-radius:8px" src="'+pzUrl(pzG.p)+'"><p><b>'+esc(pzG.p.title)+"</b> "+pzG.p.emoji+"</p>");
+}
+$("#pz-hint").onclick = () => {
+  if(!XS || XS.done) return;
+  if(XS.hints>=XHINTS){ toast("Підказки закінчилися"); return; }
+  const k = pzG.sel!==null ? pzG.sel : XS.state.order.find(k => !XS.state.placed.includes(k));
+  if(k===undefined) return;
+  XS.hints++; xHintLabel(); toast("Деталь стала на місце (−50 очок)"); pzPlace(k); xsave();
+};
+$("#pz-view").onclick = () => { if(!pzG) return; openModal('<h3>👁 Зразок</h3><img alt="" style="width:100%;border:3px solid var(--line);border-radius:8px" src="'+pzUrl(pzG.p)+'">', [{text:"Далі складати", primary:true}]); };
+$("#b-pz").onclick = () => xopenList("pz");
 </script>
 
 </body>
